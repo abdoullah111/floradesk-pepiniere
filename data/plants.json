@@ -1,0 +1,83 @@
+[
+    {
+        "id": "p01",
+        "nom": "Olivier Picholine",
+        "nomScientifique": "Olea europaea",
+        "categorie": "Arbre fruitier",
+        "exposition": "Plein soleil",
+        "quantite": 4,
+        "prix": 145,
+        "image": ""
+    },
+    {
+        "id": "p02",
+        "nom": "Citronnier",
+        "nomScientifique": "Citrus limon",
+        "categorie": "Arbre fruitier",
+        "exposition": "Plein soleil",
+        "quantite": 12,
+        "prix": 180,
+        "image": ""
+    },
+    {
+        "id": "p03",
+        "nom": "Figuier",
+        "nomScientifique": "Ficus carica",
+        "categorie": "Arbre fruitier",
+        "exposition": "Plein soleil",
+        "quantite": 9,
+        "prix": 120,
+        "image": ""
+    },
+    {
+        "id": "p04",
+        "nom": "Lavande",
+        "nomScientifique": "Lavandula angustifolia",
+        "categorie": "Aromatique",
+        "exposition": "Plein soleil",
+        "quantite": 25,
+        "prix": 30,
+        "image": ""
+    },
+    {
+        "id": "p05",
+        "nom": "Romarin",
+        "nomScientifique": "Salvia rosmarinus",
+        "categorie": "Aromatique",
+        "exposition": "Plein soleil",
+        "quantite": 5,
+        "prix": 25,
+        "image": ""
+    },
+    {
+        "id": "p06",
+        "nom": "Basilic",
+        "nomScientifique": "Ocimum basilicum",
+        "categorie": "Aromatique",
+        "exposition": "Mi-ombre",
+        "quantite": 18,
+        "prix": 12,
+        "image": ""
+    },
+    {
+        "id": "p07",
+        "nom": "Aloe Vera",
+        "nomScientifique": "Aloe barbadensis",
+        "categorie": "Succulente",
+        "exposition": "Plein soleil",
+        "quantite": 2,
+        "prix": 60,
+        "image": ""
+    },
+    {
+        "id": "p08",
+        "nom": "Echeveria",
+        "nomScientifique": "Echeveria elegans",
+        "categorie": "Succulente",
+        "exposition": "Plein soleil",
+        "quantite": 14,
+        "prix": 35,
+        "image": ""
+    }
+    
+]
