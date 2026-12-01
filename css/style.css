@@ -188,9 +188,9 @@ header{
     width: 200px;
     height: 40px;
     text-align: center;
-    border: var(--border-color);
+    border: var(--border-color) 2px solid;
     border-radius: 15px;
-    color: white;
+    color: black;
     background-color: #12b873;
 }
 .city-select{
@@ -198,8 +198,47 @@ header{
     width: 200px;
     height: 40px;
     text-align: center;
-    border: var(--border-color);
+    border: var(--border-color) 2px solid;
     border-radius: 15px;
-    color: white;
+    color: black;
     background-color: #12b873;
+}
+.inventory{
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 60px;
+    background-color: var(--card-color);
+    border: var(--border-color) 2px solid;
+    border-radius: 15px;
+    padding: 10px;
+    gap: 15px;
+}
+.searche-input{
+    display: flex;
+    flex: 2;
+    height: 40px;
+    padding: 10px;
+    background-color: var(--card-color);
+    border: var(--border-color) 2px solid;
+    border-radius: 15px;
+}
+.category-select{
+    display: flex;
+    flex: 1;
+    height: 40px;
+    padding: 10px;
+    color: var(--accent-hover-color);
+    background-color: var(--card-color);
+    border: var(--border-color) 2px solid;
+    border-radius: 15px;
+}
+.sort-select{
+    display: flex;
+    flex: 1;
+    height: 40px;
+    padding: 10px;
+    color: var(--accent-hover-color);
+    background-color: var(--card-color);
+    border: var(--border-color) 2px solid;
+    border-radius: 15px;
 }
