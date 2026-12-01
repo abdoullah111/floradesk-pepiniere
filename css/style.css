@@ -31,7 +31,7 @@ header{
     align-items: center;
     background-color: var(--header-color);
     gap: 10px;
-    padding-left: 40px;
+    padding-left: 60px;
     border-bottom: 1px solid var(--border-color);
 }
 .titles{
@@ -62,8 +62,7 @@ header{
 .dashboard{
     display: flex;
     flex-direction: column;
-    margin: 40px;
-    padding: 20px;
+    margin: 40px 60px;
 }
 .dashboard-title{
     color: var(--text-color);
@@ -125,4 +124,82 @@ header{
     font-size: larger;
     color: var(--gold-color);
     font-weight: 900;
+}
+
+.weather{
+    display: flex;
+    flex-direction: column;
+    margin: 40px 60px;
+    background-color: var(--card-color);
+    border: var(--border-color) 1px solid;
+    border-radius: 15px;
+}
+.weather-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--border-color) 2px solid;
+    padding: 20px;
+}
+.weather-img{
+    width: 50px;
+    height: 50px;
+}
+.weather-title{
+    color: white;
+}
+.weather-body{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.degree{
+    color: white;
+    font-size: 50px;
+    font-weight: 500;
+    padding-left: 20px;
+}
+.advice{
+    display: flex;
+    padding: 8px;
+    margin: 20px;
+    border: var(--border-color) 2px solid;
+    border-radius: 15px;
+    width: fit-content;
+    color: var(--muted-color);
+}
+.weather-states{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.vent{
+    color: var(--muted-color);
+}
+.Précipitations{
+    color: var(--muted-color);
+}
+.buttons{
+    display: flex;
+    gap: 15px;
+}
+.weather-btn{
+    padding: 8px;
+    width: 200px;
+    height: 40px;
+    text-align: center;
+    border: var(--border-color);
+    border-radius: 15px;
+    color: white;
+    background-color: #12b873;
+}
+.city-select{
+    padding: 8px;
+    width: 200px;
+    height: 40px;
+    text-align: center;
+    border: var(--border-color);
+    border-radius: 15px;
+    color: white;
+    background-color: #12b873;
 }
