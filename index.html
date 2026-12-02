@@ -7,7 +7,7 @@
     <title>FloraDesk - Gestion de pépinière</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
+    <script type="module" src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -75,7 +75,8 @@
         </section>
 
         <section class="inventory">
-            <input type="search" id="searche-input" class="searche-input" placeholder="Recherche (nom commun ou scientifque)...">
+            <input type="search" id="searche-input" class="searche-input"
+                placeholder="Recherche (nom commun ou scientifque)...">
             <select id="category-select" class="category-select">
                 <option value="all">Toutes les catégories</option>
                 <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -90,6 +91,11 @@
                 <option value="price-desc">Prix décroissant</option>
                 <option value="quantity">Quantité</option>
             </select>
+        </section>
+
+        <section class="plants-section">
+            <h2 class="plants-title">Nos plantes</h2>
+            <div class="plants-list" id="plants-list"></div>
         </section>
     </main>
 </body>
