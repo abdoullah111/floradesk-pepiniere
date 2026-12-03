@@ -39,14 +39,29 @@ export function renderPlants(plants){
     quantity.className = "card-quantity"
 
     const price = document.createElement('p');
-    price.textContent = plant.price;
+    price.textContent = plant.price + " DH";
     card.appendChild(price);
-    price.className = "card-price"
+    price.className = "card-price";
+
+    const action = document.createElement('div');
+    card.appendChild(action);
+    action.className = "card-action"
+
+    const btnModifier = document.createElement('button');
+    btnModifier.textContent = "modifier";
+    action.appendChild(btnModifier);
+    btnModifier.className = "btn-modifier";
+    btnModifier.dataset.id = plant.id;
+
+    const btnSupprimer = document.createElement('button');
+    btnSupprimer.textContent = "delete";
+    action.appendChild(btnSupprimer);
+    btnSupprimer.className = "btn-supprimer";
+    btnSupprimer.dataset.id = plant.id;
 
 
     plantsList.appendChild(card);
 
 });
-
 }
 
