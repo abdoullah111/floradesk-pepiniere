@@ -176,4 +176,13 @@ plantsList.addEventListener("click", function (e) {
     btnSubmit.textContent = "modifier";
 })
 
+const searchinput = document.getElementById('searche-input');
+searchinput.addEventListener("input", function () {
+    const searche = searchinput.value.trim().toLowerCase();
+    const result = allPlants.filter(function (plant) {
+        const searchePlantName = plant.name.toLowerCase().includes(searche);
+        return searchePlantName;
+    })
+    renderPlants(result);
+})
 
