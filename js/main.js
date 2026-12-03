@@ -176,6 +176,9 @@ plantsList.addEventListener("click", function (e) {
     btnSubmit.textContent = "modifier";
 })
 
+// // ================
+// //  search
+// ===============
 const searchinput = document.getElementById('searche-input');
 searchinput.addEventListener("input", function () {
     const searche = searchinput.value.trim().toLowerCase();
@@ -185,4 +188,40 @@ searchinput.addEventListener("input", function () {
     })
     renderPlants(result);
 })
+
+// ========================
+//       filtre
+// ========================      
+const categorySelect = document.getElementById('category-select');
+categorySelect.addEventListener("change", function(){
+    const category = categorySelect.value.toLowerCase();
+    if(category === "all"){
+        renderPlants(allPlants);
+        return;
+    }
+    const result = allPlants.filter(function(plant){
+        return plant.category.toLowerCase().includes(category);
+    })
+    renderPlants(result);
+})
+
+// =======================
+//       sort 
+// ======================
+const sortSelect = document.getElementById('sort-select');
+sortSelect.addEventListener("change", function(){
+    const sort = sortSelect.value;
+    if(sort === "name-asc"){
+        allPlants.sort((a, b) => a.name.localeCompare(b.name))
+    }else if(sort === "name-desc"){
+        allPlants.sort((a, b) => b.name.localeCompare(a.name));
+    }else if(sort === "price-asc"){
+        allPlants.sort((a, b) => a.price - b.price);
+    }else if(sort === "price-desc"){
+        allPlants.sort((a, b) => b.price - a.price)
+    }else if(sort === "quantity"){
+        allPlants.sort((a, b) => a.quantity - b.quantity)
+    }
+    renderPlants(allPlants);
+});
 
