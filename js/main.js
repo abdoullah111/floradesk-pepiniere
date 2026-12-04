@@ -2,11 +2,32 @@
 import { renderPlants } from "./render.js";
 import { getPlants } from "./itemsService.js";
 
+const kpiRefs = document.getElementById('kpi-refs');
+const kpiStock = document.getElementById('kpi-stock');
+const kpiTotal = document.getElementById('kpi-total');
+
 
 let allPlants = [];
 async function afficherPlants() {
     const data = await getPlants();
-    allPlants = data.plants
+    allPlants = data.plants;
+
+    // ====================
+    //   dashbord
+    // ===================== 
+
+    const refs = allPlants.length;
+    kpiRefs.textContent = refs;
+
+    const stock = allPlants.reduce(function (sum, plant) {
+        return plant.quantity + sum;
+    }, 0);
+    kpiStock.textContent = stock;
+
+    const totale = allPlants.reduce(function (sum, plant) {
+        return sum + plant.quantity * plant.price;
+    }, 0)
+    kpiTotal.textContent = totale + " DH";
     renderPlants(allPlants);
 }
 afficherPlants();
@@ -20,7 +41,7 @@ btnAdd.addEventListener("click", function () {
 });
 closeModal.addEventListener('click', function () {
     plantDialog.close()
-})
+});
 
 const plantForm = document.getElementById("plant-form");
 const plantName = document.getElementById("plant-name");
@@ -180,48 +201,34 @@ plantsList.addEventListener("click", function (e) {
 // //  search
 // ===============
 const searchinput = document.getElementById('searche-input');
-searchinput.addEventListener("input", function () {
-    const searche = searchinput.value.trim().toLowerCase();
-    const result = allPlants.filter(function (plant) {
-        const searchePlantName = plant.name.toLowerCase().includes(searche);
-        return searchePlantName;
-    })
-    renderPlants(result);
-})
-
-// ========================
-//       filtre
-// ========================      
 const categorySelect = document.getElementById('category-select');
-categorySelect.addEventListener("change", function(){
-    const category = categorySelect.value.toLowerCase();
-    if(category === "all"){
-        renderPlants(allPlants);
-        return;
-    }
-    const result = allPlants.filter(function(plant){
-        return plant.category.toLowerCase().includes(category);
-    })
-    renderPlants(result);
-})
-
-// =======================
-//       sort 
-// ======================
 const sortSelect = document.getElementById('sort-select');
-sortSelect.addEventListener("change", function(){
+function updatePlants() {
+    const search = searchinput.value.trim().toLowerCase();
+    const category = categorySelect.value.toLowerCase();
     const sort = sortSelect.value;
-    if(sort === "name-asc"){
-        allPlants.sort((a, b) => a.name.localeCompare(b.name))
-    }else if(sort === "name-desc"){
-        allPlants.sort((a, b) => b.name.localeCompare(a.name));
-    }else if(sort === "price-asc"){
-        allPlants.sort((a, b) => a.price - b.price);
-    }else if(sort === "price-desc"){
-        allPlants.sort((a, b) => b.price - a.price)
-    }else if(sort === "quantity"){
-        allPlants.sort((a, b) => a.quantity - b.quantity)
-    }
-    renderPlants(allPlants);
-});
 
+    const result = allPlants.filter(function (plant) {
+        const matchesSearch = plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search);
+        const matchesCategory = category === "all" || plant.category.toLowerCase() === category;
+        return matchesSearch && matchesCategory;
+    });
+
+    if (sort === "name-asc") {
+        result.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sort === "name-desc") {
+        result.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sort === "price-asc") {
+        result.sort((a, b) => a.price - b.price);
+    } else if (sort === "price-desc") {
+        result.sort((a, b) => b.price - a.price);
+    } else if (sort === "quantity") {
+        result.sort((a, b) => a.quantity - b.quantity);
+    }
+
+    renderPlants(result);
+}
+
+searchinput.addEventListener("input", updatePlants);
+categorySelect.addEventListener("change", updatePlants);
+sortSelect.addEventListener("change", updatePlants);

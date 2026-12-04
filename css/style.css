@@ -368,11 +368,24 @@ header {
 }
 
 .tag {
-    color: var(--text-color);
-    background-color: var(--accent-color);
-    border-radius: 15px;
-    padding: 5px;
     width: fit-content;
+    padding: 5px 8px;
+    color: #55e6a5;
+    background-color: #103c2a;
+    border: 1px solid #1a704b;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.badge-critique {
+    width: fit-content;
+    padding: 5px 8px;
+    color: #ffb14a;
+    background-color: #3d2a10;
+    border: #b28d1c 1px solid;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .card-action {

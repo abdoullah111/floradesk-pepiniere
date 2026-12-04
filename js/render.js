@@ -16,7 +16,8 @@ export function renderPlants(plants){
     const tag = document.createElement('p');
     tag.textContent = "stock positive";
     card.appendChild(tag);
-    tag.className = "tag"
+    tag.classList.add('tag');
+    tag.classList.remove('badge-critique')
 
     const name = document.createElement('p');
     name.textContent = plant.name;
@@ -36,7 +37,12 @@ export function renderPlants(plants){
     const quantity = document.createElement('p');
     quantity.textContent = plant.quantity;
     card.appendChild(quantity);
-    quantity.className = "card-quantity"
+    quantity.className = "card-quantity";
+    if(plant.quantity <= 5){
+        tag.textContent = "Rupture de stock ⚠️";
+        tag.classList.add('badge-critique');
+        tag.classList.remove('tag');
+    }
 
     const price = document.createElement('p');
     price.textContent = plant.price + " DH";
@@ -64,4 +70,5 @@ export function renderPlants(plants){
 
 });
 }
+
 
