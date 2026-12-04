@@ -60,29 +60,24 @@
             </div>
             <div class="weather-body">
                 <div class="buttons">
-                    <select class="city-select" id="city-select">
-                        <option value="Rabat">Rabat</option>
-                        <option value="Agadir">Agadir</option>
-                        <option value="Casablanca">Casablanca</option>
-                        <option value="Safi">Safi</option>
-                        <option value="Marrakech">Rabat</option>
-                        <option value="Youssoufia">Youssoufia</option>
-                        <option value="Meknès">Meknès</option>
-                    </select>
-                    <button class="weather-btn">Actualiser</button>
+                    <input type="text" id="city-input" placeholder="Entrez une ville, ex. Nador">
+                    <p id="city-error"></p>
+                    <button class="weather-btn" id="Actualiser-btn">Actualiser</button>
                 </div>
                 <div class="weather-states">
-                    <p class="vent">Vent: 11km/h</p>
-                    <p class="Précipitations">Précipitations: 0 mm</p>
+                    <p class="vent" id="vent">Vent: 0km/h</p>
+                    <p class="Précipitations" id="Precipitations">Précipitations: 0 mm</p>
                 </div>
             </div>
-            <p class="degree">0 °C</p>
-            <p class="advice">Pluie prévue : réduire l'arrosage et vérifier le drainage des pots.</p>
+            <p class="degree" id="degree">0 °C</p>
+            <p class="advice" id="advice">Pluie prévue : réduire l'arrosage et vérifier le drainage des pots.</p>
+            <p id="weather-loading"></p>
+            <p id="weather-error"></p>
         </section>
 
         <section class="inventory">
             <input type="search" id="searche-input" class="searche-input"
-                placeholder="Recherche (nom commun)...">
+                placeholder="Recherche (nom commun ou scientific nom)...">
             <select id="category-select" class="category-select">
                 <option value="all">Toutes les catégories</option>
                 <option value="Plante d'intérieur">Plante d'intérieur</option>

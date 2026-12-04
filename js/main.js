@@ -1,6 +1,7 @@
 
 import { renderPlants } from "./render.js";
 import { getPlants } from "./itemsService.js";
+import "./weather.js";
 
 const kpiRefs = document.getElementById('kpi-refs');
 const kpiStock = document.getElementById('kpi-stock');

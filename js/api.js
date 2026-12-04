@@ -1,5 +1,5 @@
 
-export async function loadPlants(path, options = {}){
+export async function request(path, options = {}){
     const controller = new AbortController();
     const timeOutId = setTimeout(function(){
         controller.abort();

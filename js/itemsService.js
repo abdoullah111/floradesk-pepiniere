@@ -1,7 +1,7 @@
-import { loadPlants } from "./api.js";
+import { request } from "./api.js";
 
 const baseUrl = "./data/plants.json"
 export async function getPlants(){
-    return await loadPlants(baseUrl);
+    return await request(baseUrl);
     
 }
