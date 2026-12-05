@@ -7,12 +7,7 @@ const kpiRefs = document.getElementById('kpi-refs');
 const kpiStock = document.getElementById('kpi-stock');
 const kpiTotal = document.getElementById('kpi-total');
 
-
-let allPlants = [];
-async function afficherPlants() {
-    const data = await getPlants();
-    allPlants = data.plants;
-
+function updateKpis (){
     // ====================
     //   dashbord
     // ===================== 
@@ -29,6 +24,14 @@ async function afficherPlants() {
         return sum + plant.quantity * plant.price;
     }, 0)
     kpiTotal.textContent = totale + " DH";
+}
+
+let allPlants = [];
+async function afficherPlants() {
+    const data = await getPlants();
+    allPlants = data.plants;
+
+    updateKpis();
     renderPlants(allPlants);
 }
 afficherPlants();
@@ -154,6 +157,7 @@ plantForm.addEventListener("submit", function (e) {
     }
     btnSubmit.textContent = "Ajouter";
     plantToEdit = null;
+    updateKpis();
     renderPlants(allPlants);
     plantForm.reset();
     plantDialog.close();
@@ -172,6 +176,7 @@ plantsList.addEventListener("click", function (e) {
         return;
     }
     allPlants.splice(index, 1);
+    updateKpis();
     renderPlants(allPlants);
 })
 //   ================

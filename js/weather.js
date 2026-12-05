@@ -19,6 +19,7 @@ actualiserBtn.addEventListener("click", async function loadWeather() {
     cityError.textContent = "";
     weatherError.textContent = "";
     actualiserBtn.disabled = true;
+    weatherLoading.textContent = "Chargement de la météo...";
     try {
         const geoData = await request(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`);
         if (!geoData.results || geoData.results.length === 0) {
@@ -48,6 +49,5 @@ actualiserBtn.addEventListener("click", async function loadWeather() {
         weatherLoading.textContent = "";
         actualiserBtn.disabled = false;
         cityInput.value = "";
-        weatherLoading.textContent = "Chargement de la météo...";
     }
 });

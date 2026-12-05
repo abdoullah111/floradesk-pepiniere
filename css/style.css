@@ -530,3 +530,136 @@ header {
     color: #ff6b6b;
     font-size: 13px;
 }
+
+@media (max-width: 600px) {
+    header {
+        min-height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .last-logo {
+        gap: 8px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .title-logo {
+        font-size: 12px;
+    }
+
+    #btn-add {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .dashboard,
+    .weather,
+    .inventory,
+    .plants-section {
+        margin: 25px 20px;
+    }
+
+    .dashboard-grid {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .kpi-card {
+        gap: 25px;
+        margin-top: 0;
+    }
+
+    .weather-header {
+        padding: 15px;
+    }
+
+    .weather-title {
+        font-size: 20px;
+    }
+
+    .weather-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .weather-body {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #city-input,
+    .weather-btn {
+        width: 100%;
+    }
+
+    .weather-states {
+        gap: 10px;
+    }
+
+    .degree {
+        padding-left: 15px;
+        font-size: 42px;
+    }
+
+    .advice {
+        width: auto;
+        margin: 15px;
+        font-size: 14px;
+    }
+
+    .inventory {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .searche-input,
+    .category-select,
+    .sort-select {
+        width: 100%;
+        flex: none;
+    }
+
+    .plants-title {
+        font-size: 25px;
+    }
+
+    .plants-list {
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .card-img {
+        height: 200px;
+    }
+
+    #plant-dialog {
+        width: 92%;
+        padding: 20px;
+    }
+
+    #plant-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
